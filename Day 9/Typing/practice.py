@@ -7,3 +7,4 @@ class Student(BaseModel):
 
 
 student_registration = Student(name="Siddhesh", age=19, contact_email="sidd@example.com")
+print(student_registration)
