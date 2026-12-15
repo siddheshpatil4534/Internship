@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ employee.emp_name }}{% endblock %}
+
+{% block content %}
+<h1>{{ employee.emp_name }}</h1>
+<p><b>Salary:</b> {{ employee.emp_salary }}</p>
+<p><b>Experience:</b> {{ employee.emp_experience }} years</p>
+<p><b>Department:</b> {{ employee.department.dept_name }}</p>
+<a href="{% url 'employee_list' %}">Back to list</a>
+
+<a href="{% url 'employee_update' employee.id %}">Edit</a> 
+<a href="{% url 'employee_delete' employee.id %}">Delete</a> 
+{% endblock %}
