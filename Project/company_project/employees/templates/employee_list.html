@@ -4,25 +4,56 @@
 
 {% block content %}
 <h1>Employee List</h1>
+
+<div style="display:flex; gap:16px; margin-bottom:20px;">
+  <div style="border:1px solid #ccc; border-radius:8px; padding:12px 20px;">
+    Total Employees<br><b style="font-size:24px;">{{ total_employees }}</b>
+  </div>
+  <div style="border:1px solid #ccc; border-radius:8px; padding:12px 20px;">
+    Departments<br><b style="font-size:24px;">{{ total_departments }}</b>
+  </div>
+  <div style="border:1px solid #ccc; border-radius:8px; padding:12px 20px;">
+    Total Payroll<br><b style="font-size:24px;">{{ total_payroll|floatformat:2 }}</b>
+  </div>
+</div>
+
+<form method="get" style="margin-bottom:16px;">
+  <input type="text" name="q" value="{{ search_query }}" placeholder="Search by name or department...">
+  <select name="department">
+    <option value="">All Departments</option>
+    {% for dept in departments %}
+    <option value="{{ dept.id }}" {% if selected_department == dept.id|stringformat:'s' %}selected{% endif %}>
+      {{ dept.dept_name }}
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+  {% if search_query or selected_department %}
+  <a href="{% url 'employee_list' %}">Clear</a>
+  {% endif %}
+</form>
+
 <table>
-  <tr><th>ID</th><th>Name</th><th>Department</th><th>Details</th></tr>
+  <tr><th>ID</th><th>Name</th><th>Department</th><th>Salary</th><th>Actions</th></tr>
   {% for emp in employees %}
   <tr>
     <td>{{ emp.id }}</td>
     <td>{{ emp.emp_name }}</td>
     <td>{{ emp.department.dept_name }}</td>
-    <td><a href="{% url 'employee_detail' emp.id %}">View</a></td>
-        <td>
- 
-      <a href="{% url 'employee_update' emp.id %}">Edit</a>
-        <td>
-      
-      
+    <td>{{ emp.emp_salary|floatformat:2 }}</td>
+    <td>
+      <a href="{% url 'employee_detail' emp.id %}">View</a> |
+      <a href="{% url 'employee_update' emp.id %}">Edit</a> |
       <a href="{% url 'employee_delete' emp.id %}">Delete</a>
     </td>
   </tr>
   {% empty %}
-  <tr><td colspan="4">No employees yet.</td></tr>
+  <tr><td colspan="5">No matching employees found.</td></tr>
   {% endfor %}
 </table>
+
+{% if search_query or selected_department %}
+<p>Showing {{ employees|length }} matching employee{{ employees|length|pluralize }}
+   | Filtered payroll: <b>{{ filtered_payroll|floatformat:2 }}</b></p>
+{% endif %}
 {% endblock %}

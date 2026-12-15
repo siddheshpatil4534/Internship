@@ -4,6 +4,14 @@
 
 {% block content %}
 <h1>{% if form.instance.pk %}Edit Employee{% else %}Add Employee{% endif %}</h1>
+
+{% if not has_departments %}
+<p style="color:#92400e;">
+  No departments exist yet.
+  <a href="{% url 'department_create' %}">Create a department</a> before adding an employee.
+</p>
+{% endif %}
+
 <form method="post">
   {% csrf_token %}
   {{ form.as_p }}

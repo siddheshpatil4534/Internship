@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Department{% endblock %}
+
+{% block content %}
+<h1>Delete Department</h1>
+<p>Are you sure you want to delete <b>{{ department.dept_name }}</b>?</p>
+{% if employee_count > 0 %}
+<p style="color: #b91c1c;">
+  Warning: this will also permanently delete {{ employee_count }} employee{{ employee_count|pluralize }} in this department.
+</p>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Yes, delete</button>
+  <a href="{% url 'department_list' %}">Cancel</a>
+</form>
+{% endblock %}
