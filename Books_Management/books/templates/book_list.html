@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Book List{% endblock %}
+
+{% block content %}
+<h1>Book List</h1>
+
+<div style="display:flex; gap:16px; margin-bottom:20px;">
+  <div style="border:1px solid #ccc; border-radius:8px; padding:12px 20px;">
+    Total Books<br><b style="font-size:24px;">{{ total_books }}</b>
+  </div>
+  <div style="border:1px solid #ccc; border-radius:8px; padding:12px 20px;">
+    Total Value<br><b style="font-size:24px;">{{ total_value|floatformat:2 }}</b>
+  </div>
+</div>
+
+<form method="get" style="margin-bottom:16px;">
+  <input type="text" name="q" value="{{ search_query }}" placeholder="Search by book or author...">
+  <select name="publisher">
+    <option value="">All Publishers</option>
+    {% for pub in publishers %}
+    <option value="{{ pub }}" {% if selected_publisher == pub %}selected{% endif %}>{{ pub }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+  {% if search_query or selected_publisher %}
+  <a href="{% url 'book_list' %}">Clear</a>
+  {% endif %}
+</form>
+
+<table>
+  <tr><th>ID</th><th>Book</th><th>Author</th><th>Price</th><th>Year</th><th>Publisher</th><th>Actions</th></tr>
+  {% for book in books %}
+  <tr>
+    <td>{{ book.id }}</td>
+    <td>{{ book.book_name }}</td>
+    <td>{{ book.author_name }}</td>
+    <td>{{ book.price }}</td>
+    <td>{{ book.published_year }}</td>
+    <td>{{ book.publisher }}</td>
+    <td>
+      <a href="{% url 'book_detail' book.id %}">View</a> |
+      <a href="{% url 'book_update' book.id %}">Edit</a> |
+      <a href="{% url 'book_delete' book.id %}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="7">No matching books found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

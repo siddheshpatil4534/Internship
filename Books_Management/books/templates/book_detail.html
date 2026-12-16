@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ book.book_name }}{% endblock %}
+
+{% block content %}
+<h1>{{ book.book_name }}</h1>
+<p><b>Author:</b> {{ book.author_name }}</p>
+<p><b>Price:</b> {{ book.price }}</p>
+<p><b>Published year:</b> {{ book.published_year }}</p>
+<p><b>Publisher:</b> {{ book.publisher }}</p>
+<a href="{% url 'book_list' %}">Back to list</a>  |
+<a href="{% url 'book_update' book.id %}">Edit</a> |
+<a href="{% url 'book_delete' book.id %}">Delete</a> |
+{% endblock %}
